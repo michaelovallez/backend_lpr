@@ -1,3 +1,4 @@
+https://windsurf.com/conversation-share/8bdc2775-e5cd-445e-ad88-c0a1e250d3ef
 # LPR Dahua Integration - Prueba Mínima Funcional
 
 Prueba mínima funcional para integrar una cámara LPR Dahua por IP con Node.js, PostgreSQL y Docker.
