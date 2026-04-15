@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: lpr_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lpr_test}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lpr_network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lpr_app
+    environment:
+      PORT: ${PORT:-3000}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-lpr_test}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      CAMERA_IP: ${CAMERA_IP}
+      CAMERA_USER: ${CAMERA_USER:-admin}
+      CAMERA_PASSWORD: ${CAMERA_PASSWORD}
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lpr_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  lpr_network:
+    driver: bridge
