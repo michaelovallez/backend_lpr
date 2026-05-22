@@ -7,6 +7,7 @@ function normalizeDahuaEvent(rawEvent, cameraIp) {
       country: extractCountry(rawEvent),
       confidence: extractConfidence(rawEvent),
       timestamp: extractTimestamp(rawEvent),
+      utc: rawEvent.UTC,
       cameraIp: cameraIp,
       cameraName: extractCameraName(rawEvent),
       direction: extractDirection(rawEvent),
@@ -48,6 +49,7 @@ function extractConfidence(event) {
 
 function extractTimestamp(event) {
   if (event.UTC) return new Date(event.UTC * 1000);
+  if (event.LocaleTime) return new Date(event.LocaleTime);
   if (event.timestamp) return new Date(event.timestamp);
   if (event.EventTime) return new Date(event.EventTime);
   if (event.data && event.data.UTC) return new Date(event.data.UTC * 1000);
@@ -57,6 +59,7 @@ function extractTimestamp(event) {
 function extractCameraName(event) {
   if (event.DeviceName) return event.DeviceName;
   if (event.deviceName) return event.deviceName;
+  if (event.MachineName) return event.MachineName;
   if (event.Name) return event.Name;
   if (event.data && event.data.DeviceName) return event.data.DeviceName;
   return null;
@@ -79,6 +82,7 @@ function extractVehicleColor(event) {
 }
 
 function extractVehicleType(event) {
+  if (event.VehicleSize) return event.VehicleSize;
   if (event.VehicleType) return event.VehicleType;
   if (event.vehicleType) return event.vehicleType;
   if (event.Type) return event.Type;

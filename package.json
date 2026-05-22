@@ -5,15 +5,34 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "nodemon src/index.js",
+    "seed:cameras": "node scripts/seed-cameras.js",
+    "migrate:coordinates": "node scripts/add-coordinates-columns.js",
+    "migrate:images": "node scripts/add-image-columns.js",
+    "update:coordinates": "node scripts/update-coordinates.js"
   },
-  "keywords": ["lpr", "dahua", "anpr", "camera", "postgresql"],
+  "keywords": [
+    "lpr",
+    "dahua",
+    "anpr",
+    "camera",
+    "postgresql"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.18.2",
-    "pg": "^8.11.3",
     "axios": "^1.6.2",
-    "dotenv": "^16.3.1"
+    "chokidar": "^3.5.3",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "ioredis": "^5.3.2",
+    "mysql2": "^3.6.5",
+    "pg": "^8.11.3",
+    "sharp": "^0.33.0",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
   }
 }
